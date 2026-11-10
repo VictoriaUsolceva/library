@@ -165,6 +165,40 @@ declare(strict_types=1); ?>
     </div>
   </div>
 
+  <div class="card dashboard-page__section" style="margin-bottom: var(--space-xl);">
+    <h2 class="dashboard-page__subtitle">Добавить новую книгу в фонд</h2>
+    <form action="actions/crud_book.php" method="POST" class="dashboard-page__form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-md); align-items: end;">
+      <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+      <input type="hidden" name="action" value="create">
+
+      <div class="form-group">
+        <label class="form-label">Название книги</label>
+        <input type="text" name="title" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Автор</label>
+        <input type="text" name="author" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ISBN</label>
+        <input type="text" name="isbn" class="form-input" placeholder="978-X-XXXX-XXXX-X" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Жанр</label>
+        <input type="text" name="genre" class="form-input" required>
+      </div>
+      <div class="form-group" style="grid-column: span 2;">
+        <label class="form-label">Аннотация / Описание</label>
+        <input type="text" name="description" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Год издания</label>
+        <input type="number" name="year" class="form-input" min="1" max="2026" required>
+      </div>
+      <button type="submit" class="btn btn--primary" style="height: 44px; width: 100%;">Внести в каталог</button>
+    </form>
+  </div>
+
   <div class="dashboard-page__lists">
     <div class="card dashboard-page__list-section">
       <h2 class="dashboard-page__subtitle">Список выданных книг (Активные)</h2>

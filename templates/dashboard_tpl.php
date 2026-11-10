@@ -39,6 +39,132 @@ declare(strict_types=1); ?>
     </form>
   </div>
 
+  <div class="card dashboard-page__section" style="margin-bottom: var(--space-xl);">
+    <h2 class="dashboard-page__subtitle">Управление фондом книг</h2>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Название / Метаданные</th>
+            <th>ISBN / Год</th>
+            <th>Всего копий</th>
+            <th>На полке</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($catalog_books as $book): ?>
+            <?php $b_id = (int)$book['id']; ?>
+            <tr>
+              <td>
+                <strong><?= e($book['title']) ?></strong><br>
+                <span style="font-size:0.85rem; color: var(--text-muted);"><?= e($book['author']) ?> | <?= e($book['genre']) ?></span>
+              </td>
+              <td><?= e($book['isbn']) ?><br><?= (int)$book['year'] ?></td>
+              <td><?= (int)$book['total_copies'] ?></td>
+              <td><?= (int)$book['available_copies'] ?></td>
+              <td>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="btn btn--primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="document.getElementById('add-copy-modal-<?= $b_id ?>').showModal()">+ Копия</button>
+                  <button type="button" class="btn btn--primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: var(--color-divider); color: var(--text-title);" onclick="document.getElementById('edit-book-modal-<?= $b_id ?>').showModal()">Править</button>
+                  <button type="button" class="btn btn--danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="document.getElementById('delete-book-modal-<?= $b_id ?>').showModal()">Удалить</button>
+                </div>
+
+                <dialog id="edit-book-modal-<?= $b_id ?>" class="card" style="max-width: 500px; width: 100%; border: 1px solid var(--border-color); background-color: var(--bg-primary); padding: var(--space-lg); border-radius: var(--radius-lg); color: var(--text-main);">
+                  <h3 style="color: var(--text-title); margin-top:0;">Редактировать книгу</h3>
+                  <form action="actions/crud_book.php" method="POST" style="display:flex; flex-direction:column; gap: var(--space-sm);">
+                    <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+                    <input type="hidden" name="book_id" value="<?= $b_id ?>">
+                    <input type="hidden" name="action" value="update">
+                    <div class="form-group">
+                      <label class="form-label">Название</label>
+                      <input type="text" name="title" class="form-input" value="<?= e($book['title']) ?>" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Автор</label>
+                      <input type="text" name="author" class="form-input" value="<?= e($book['author']) ?>" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">ISBN</label>
+                      <input type="text" name="isbn" class="form-input" value="<?= e($book['isbn']) ?>" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Жанр</label>
+                      <input type="text" name="genre" class="form-input" value="<?= e($book['genre']) ?>" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Описание</label>
+                      <textarea name="description" class="form-input" rows="3" style="resize:vertical;"><?= e($book['description']) ?></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Год издания</label>
+                      <input type="number" name="year" class="form-input" min="1" max="2026" value="<?= (int)$book['year'] ?>" required>
+                    </div>
+                    <div style="display:flex; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-sm);">
+                      <button type="button" class="btn" style="background-color: var(--color-divider); color: var(--text-title);" onclick="document.getElementById('edit-book-modal-<?= $b_id ?>').close()">Отмена</button>
+                      <button type="submit" class="btn btn--primary">Сохранить</button>
+                    </div>
+                  </form>
+                </dialog>
+
+                <dialog id="add-copy-modal-<?= $b_id ?>" class="card" style="max-width: 400px; border: 1px solid var(--border-color); background-color: var(--bg-primary); padding: var(--space-md); border-radius: var(--radius-lg); color: var(--text-main);">
+                  <h3 style="color: var(--text-title); margin-top:0;">Добавить экземпляр</h3>
+                  <p style="font-size:0.9rem;">Книга: «<?= e($book['title']) ?>»</p>
+                  <form action="actions/add_instance_action.php" method="POST" style="display:flex; flex-direction:column; gap: var(--space-sm);">
+                    <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+                    <input type="hidden" name="book_id" value="<?= $b_id ?>">
+                    <div class="form-group">
+                      <label class="form-label">Инвентарный номер</label>
+                      <input type="text" name="inventory_number" class="form-input" placeholder="INV-XXXX" required>
+                    </div>
+                    <div style="display:flex; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-sm);">
+                      <button type="button" class="btn" style="background-color: var(--color-divider); color: var(--text-title);" onclick="document.getElementById('add-copy-modal-<?= $b_id ?>').close()">Отмена</button>
+                      <button type="submit" class="btn btn--primary">Сохранить</button>
+                    </div>
+                  </form>
+                </dialog>
+
+                <dialog id="delete-book-modal-<?= $b_id ?>" class="card" style="max-width: 400px; border: 1px solid var(--border-color); background-color: var(--bg-primary); padding: var(--space-md); border-radius: var(--radius-lg); color: var(--text-main);">
+                  <h3 style="color: var(--text-title); margin-top:0;">Удалить книгу?</h3>
+                  <p style="font-size:0.9rem;">Удаление сотрет все физические копии книги: «<?= e($book['title']) ?>».</p>
+                  <form action="actions/crud_book.php" method="POST" style="display:flex; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-sm);">
+                    <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+                    <input type="hidden" name="book_id" value="<?= $b_id ?>">
+                    <input type="hidden" name="action" value="delete">
+                    <button type="button" class="btn" style="background-color: var(--color-divider); color: var(--text-title);" onclick="document.getElementById('delete-book-modal-<?= $b_id ?>').close()">Отмена</button>
+                    <button type="submit" class="btn btn--danger">Да, удалить</button>
+                  </form>
+                </dialog>
+              </td>
+            </tr>
+            <?php if (!empty($copies_by_book[$b_id])): ?>
+              <tr>
+                <td colspan="5" style="background-color: rgba(255,255,255,0.02); padding: var(--space-xs) var(--space-sm);">
+                  <div style="display:flex; gap: var(--space-md); flex-wrap:wrap; align-items:center; font-size: 0.85rem;">
+                    <strong style="color:var(--text-muted);">Копии на учете:</strong>
+                    <?php foreach ($copies_by_book[$b_id] as $copy): ?>
+                      <div style="display:inline-flex; align-items:center; gap: var(--space-xs); background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <span style="color: <?= $copy['status'] === 'available' ? 'var(--color-success)' : 'var(--color-danger)' ?>;">
+                          <?= e($copy['inventory_number']) ?>
+                        </span>
+                        <form action="actions/add_instance_action.php" method="POST" style="display:inline; margin:0;" onsubmit="return confirm('Удалить эту физическую копию из системы?');">
+                          <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+                          <input type="hidden" name="action" value="delete_copy">
+                          <input type="hidden" name="copy_id" value="<?= (int)$copy['id'] ?>">
+                          <button type="submit" style="background:none; border:none; color:var(--color-danger); cursor:pointer; font-weight:700; padding:0 2px;">&times;</button>
+                        </form>
+                      </div>
+                    <?php endforeach; ?>
+                  </div>
+                </td>
+              </tr>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="dashboard-page__lists">
     <div class="card dashboard-page__list-section">
       <h2 class="dashboard-page__subtitle">Список выданных книг (Активные)</h2>

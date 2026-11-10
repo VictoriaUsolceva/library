@@ -5,31 +5,16 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth_check.php';
+require_once __DIR__ . '/includes/LibraryRepository.php';
 
 check_librarian_gate();
 
-$active_stmt = $pdo->query('
-    SELECT b.id, b.borrowed_at, b.due_at, bc.inventory_number, u.username, books.title
-    FROM borrows b
-    JOIN book_copies bc ON b.copy_id = bc.id
-    JOIN books ON bc.book_id = books.id
-    JOIN users u ON b.user_id = u.id
-    WHERE b.returned_at IS NULL
-    ORDER BY b.borrowed_at DESC
-');
-$active_borrows = $active_stmt->fetchAll();
+$repo = new LibraryRepository($pdo);
 
-$archive_stmt = $pdo->query('
-    SELECT b.id, b.borrowed_at, b.returned_at, bc.inventory_number, u.username, books.title
-    FROM borrows b
-    JOIN book_copies bc ON b.copy_id = bc.id
-    JOIN books ON bc.book_id = books.id
-    JOIN users u ON b.user_id = u.id
-    WHERE b.returned_at IS NOT NULL
-    ORDER BY b.returned_at DESC
-    LIMIT 50
-');
-$archive_borrows = $archive_stmt->fetchAll();
+$catalog_books = $repo->getAllBooksWithStats();
+$active_borrows = $repo->getActiveBorrows();
+$archive_borrows = $repo->getArchiveBorrows(50);
+$copies_by_book = $repo->getAllCopiesGroupedByBook();
 
 $error_type = $_GET['error'] ?? null;
 $success_type = $_GET['success'] ?? null;
@@ -37,34 +22,52 @@ $error_message = null;
 $success_message = null;
 
 if ($error_type === 'empty') {
-  $error_message = 'Заполните инвентарный номер и логин читателя.';
+    $error_message = 'Пожалуйста, заполните все обязательные поля.';
 } elseif ($error_type === 'user_not_found') {
-  $error_message = 'Читатель с таким именем пользователя не найден.';
+    $error_message = 'Читатель с таким именем пользователя не найден.';
 } elseif ($error_type === 'copy_unavailable') {
-  $error_message = 'Этот экземпляр занят, находится на обслуживании или не существует.';
+    $error_message = 'Этот экземпляр занят или не существует.';
+} elseif ($error_type === 'duplicate_copy') {
+    $error_message = 'Этот инвентарный номер уже зарегистрирован в системе.';
+} elseif ($error_type === 'active_loans') {
+    $error_message = 'Запрещено удалять книгу. Некоторые её экземпляры находятся на руках.';
+} elseif ($error_type === 'copy_borrowed') {
+    $error_message = 'Нельзя удалить экземпляр, который сейчас находится у читателя на руках.';
+} elseif ($error_type === 'year') {
+    $error_message = 'Некорректный год издания книги (не может превышать 2026).';
 }
 
 if ($success_type === 'issued') {
-  $success_message = 'Книга успешно выдана читателю.';
+    $success_message = 'Книга успешно выдана читателю.';
 } elseif ($success_type === 'returned') {
-  $success_message = 'Возврат успешно зафиксирован. Книга свободна.';
+    $success_message = 'Возврат успешно зафиксирован.';
+} elseif ($success_type === 'copy_added') {
+    $success_message = 'Физический экземпляр успешно добавлен на полку.';
+} elseif ($success_type === 'copy_deleted') {
+    $success_message = 'Физический экземпляр (копия) успешно удален из системы учета.';
+} elseif ($success_type === 'created') {
+    $success_message = 'Новая книга успешно внесена в каталог фонда.';
+} elseif ($success_type === 'updated') {
+    $success_message = 'Изменения в описании книги успешно сохранены.';
+} elseif ($success_type === 'deleted') {
+    $success_message = 'Книга и связанные свободные экземпляры полностью удалены.';
 }
 
 require_once __DIR__ . '/templates/header.php';
 ?>
 
 <div class="container" style="margin-top: var(--space-md);">
-  <?php if ($error_message): ?>
-    <div class="card card--danger" role="alert" style="border-left: 4px solid var(--color-danger); margin-bottom: var(--space-md);">
-      <p class="card__message" style="color: var(--text-title); margin: 0; font-weight: 600;"><?= e($error_message) ?></p>
-    </div>
-  <?php endif; ?>
+    <?php if ($error_message): ?>
+        <div class="card card--danger" role="alert" style="border-left: 4px solid var(--color-danger); margin-bottom: var(--space-md);">
+            <p class="card__message" style="color: var(--text-title); margin: 0; font-weight: 600;"><?= e($error_message) ?></p>
+        </div>
+    <?php endif; ?>
 
-  <?php if ($success_message): ?>
-    <div class="card" role="alert" style="border-left: 4px solid var(--color-success); background-color: var(--bg-primary); margin-bottom: var(--space-md);">
-      <p class="card__message" style="color: var(--text-title); margin: 0; font-weight: 600;"><?= e($success_message) ?></p>
-    </div>
-  <?php endif; ?>
+    <?php if ($success_message): ?>
+        <div class="card" role="alert" style="border-left: 4px solid var(--color-success); background-color: var(--bg-primary); margin-bottom: var(--space-md);">
+            <p class="card__message" style="color: var(--text-title); margin: 0; font-weight: 600;"><?= e($success_message) ?></p>
+        </div>
+    <?php endif; ?>
 </div>
 
 <?php

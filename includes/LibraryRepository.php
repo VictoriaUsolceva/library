@@ -138,8 +138,15 @@ class LibraryRepository
 
   public function deleteBook(int $id): bool
   {
-    $stmt = $this->pdo->prepare('DELETE FROM books WHERE id = :id');
-    return $stmt->execute(['id' => $id]);
+    try {
+      $stmt = $this->pdo->prepare('DELETE FROM books WHERE id = :id');
+      return $stmt->execute(['id' => $id]);
+    } catch (PDOException $e) {
+      if ($e->getCode() === '23000') {
+        return false;
+      }
+      throw $e;
+    }
   }
 
   public function findCopyByInventoryNumber(string $inventory_number): ?array
@@ -229,5 +236,63 @@ class LibraryRepository
       $this->pdo->rollBack();
       return false;
     }
+  }
+
+  public function findBookById(int $id): ?array
+  {
+    $stmt = $this->pdo->prepare('SELECT id, title, author, isbn, genre, description, year, image FROM books WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $book = $stmt->fetch();
+    return $book ?: null;
+  }
+
+  public function getBookCopies(int $book_id): array
+  {
+    $stmt = $this->pdo->prepare('SELECT id, inventory_number, status FROM book_copies WHERE book_id = :book_id ORDER BY inventory_number ASC');
+    $stmt->execute(['book_id' => $book_id]);
+    return $stmt->fetchAll();
+  }
+
+  public function getActiveBorrows(): array
+  {
+    $stmt = $this->pdo->query('
+            SELECT b.id, b.borrowed_at, b.due_at, bc.inventory_number, u.username, books.title
+            FROM borrows b
+            JOIN book_copies bc ON b.copy_id = bc.id
+            JOIN books ON bc.book_id = books.id
+            JOIN users u ON b.user_id = u.id
+            WHERE b.returned_at IS NULL
+            ORDER BY b.borrowed_at DESC
+        ');
+    return $stmt->fetchAll();
+  }
+
+  public function getArchiveBorrows(int $limit = 50): array
+  {
+    $stmt = $this->pdo->prepare('
+            SELECT b.id, b.borrowed_at, b.returned_at, bc.inventory_number, u.username, books.title
+            FROM borrows b
+            JOIN book_copies bc ON b.copy_id = bc.id
+            JOIN books ON bc.book_id = books.id
+            JOIN users u ON b.user_id = u.id
+            WHERE b.returned_at IS NOT NULL
+            ORDER BY b.returned_at DESC
+            LIMIT :limit
+        ');
+    $stmt->bindValue('limit', $limit, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll();
+  }
+
+  public function getAllCopiesGroupedByBook(): array
+  {
+    $stmt = $this->pdo->query('SELECT id, book_id, inventory_number, status FROM book_copies ORDER BY inventory_number ASC');
+    $all_copies = $stmt->fetchAll();
+
+    $copies_by_book = [];
+    foreach ($all_copies as $copy) {
+      $copies_by_book[(int)$copy['book_id']][] = $copy;
+    }
+    return $copies_by_book;
   }
 }

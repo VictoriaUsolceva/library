@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/LibraryRepository.php';
 
 init_session();
 
@@ -15,9 +16,8 @@ if ($book_id === false || $book_id === null) {
   exit;
 }
 
-$stmt = $pdo->prepare('SELECT id, title, author, isbn, genre, description, year, image FROM books WHERE id = :id');
-$stmt->execute(['id' => $book_id]);
-$book = $stmt->fetch();
+$repo = new LibraryRepository($pdo);
+$book = $repo->findBookById($book_id);
 
 if (!$book) {
   header('HTTP/1.1 404 Not Found');
@@ -26,19 +26,7 @@ if (!$book) {
   exit;
 }
 
-$copies_stmt = $pdo->prepare('SELECT id, inventory_number, status FROM book_copies WHERE book_id = :book_id');
-$copies_stmt->execute(['book_id' => $book_id]);
-$copies = $copies_stmt->fetchAll();
-
-$is_librarian = ($_SESSION['role'] ?? '') === 'librarian';
-$error_type_get = $_GET['error'] ?? null;
-$error_message = null;
-
-if ($error_type_get === 'duplicate') {
-  $error_message = 'Этот инвентарный номер уже зарегистрирован в системе.';
-} elseif ($error_type_get === 'empty') {
-  $error_message = 'Инвентарный номер не может быть пустым.';
-}
+$copies = $repo->getBookCopies($book_id);
 
 require_once __DIR__ . '/templates/header.php';
 require_once __DIR__ . '/templates/book_detail_tpl.php';

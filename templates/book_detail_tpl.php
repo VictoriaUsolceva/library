@@ -8,7 +8,7 @@ declare(strict_types=1); ?>
   <div class="book-detail-page__layout">
 
     <div class="book-detail-page__cover-col">
-      <img src="<?= e($book['image']) ?>" alt="" class="book-detail-page__image">
+      <img src="<?= e($book['image']) ?>" alt="Обложка книги <?= e($book['title']) ?>" class="book-detail-page__image">
     </div>
 
     <div class="book-detail-page__info-col">

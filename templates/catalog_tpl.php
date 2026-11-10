@@ -7,7 +7,7 @@ declare(strict_types=1); ?>
 <link rel="stylesheet" href="css/pages/catalog.css">
 
 <div class="container catalog-page">
-    <!-- <h1 class="catalog-page__title">Каталог книг</h1> -->
+    <h1 class="catalog-page__title">Каталог книг</h1>
     <form method="GET" action="index.php" id="search-hub-form" class="catalog-search-hub">
         <input type="hidden" id="hidden-genre" name="genre" value="<?= e($genre) ?>">
 
@@ -15,7 +15,9 @@ declare(strict_types=1); ?>
             <input type="text" id="search" name="search" class="catalog-search-bar__input" value="<?= e($search) ?>" placeholder="Найти произведение или автора..." autocomplete="off" aria-label="Поиск">
             <button type="submit" class="catalog-search-bar__btn" aria-label="Запустить поиск">
                 <!-- Минималистичная SVG-иконка лупы -->
-                <svg class="catalog-search-bar__icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg 
+                aria-hidden="true"
+                class="catalog-search-bar__icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="24" x2="16.65" y2="19.35"></line>
                 </svg>
@@ -38,7 +40,7 @@ declare(strict_types=1); ?>
         <div class="catalog-page__grid">
             <?php foreach ($books as $book): ?>
                 <div class="catalog-item">
-                    <img src="<?= e($book['image']) ?>" alt="" class="catalog-item__cover">
+                    <img src="<?= e($book['image']) ?>" alt="Обложка книги <?= e($book['title']) ?>" class="catalog-item__cover">
 
                     <div class="catalog-item__details">
                         <h2 class="catalog-item__title"><?= e($book['title']) ?></h2>

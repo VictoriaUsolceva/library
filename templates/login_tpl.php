@@ -9,7 +9,11 @@ declare(strict_types=1); ?>
 <div class="auth-page">
   <div class="card auth-page__card">
     <h1 class="card__title auth-page__title">Авторизация</h1>
-    <form action="actions/login_action.php" method="POST" class="auth-page__form">
+    <div id="js-error-block" class="card card--danger" role="alert" style="<?= $error_message || $status_message ? 'display: block;' : 'display: none;' ?> border-left: 4px solid var(--<?= $error_message ? 'color-danger' : 'color-success' ?>); margin-bottom: var(--space-md); padding: var(--space-sm);">
+      <p id="js-error-text" class="card__message" style="color: var(--text-title); margin: 0; font-weight: 600; font-size: 0.95rem;"><?= e($error_message ?? $status_message ?? '') ?></p>
+    </div>
+
+    <form action="actions/login_action.php" method="POST" id="login-form" class="auth-page__form">
       <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
 
       <div class="form-group">
@@ -17,12 +21,50 @@ declare(strict_types=1); ?>
         <input type="text" id="username" name="username" class="form-input" required autocomplete="username">
       </div>
 
-      <div class="form-group">
+      <div class="form-group" style="position: relative;">
         <label for="password" class="form-label">Пароль</label>
-        <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
+        <div style="position: relative; display: flex; align-items: center;">
+          <input type="password" id="password" name="password" class="form-input" style="width: 100%; padding-right: 40px;" required autocomplete="current-password">
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility('password', this)" style="position: absolute; right: 10px; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; padding: 0;" aria-label="Показать пароль">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <button type="submit" class="btn btn--primary auth-page__submit">Войти</button>
     </form>
+
+    <div style="margin-top: var(--space-md); text-align: center;">
+      <a href="register.php" class="header__link" style="font-size: 0.9rem;">Создать новый аккаунт</a>
+    </div>
   </div>
 </div>
+
+<script>
+  function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg> `;
+    } else {
+      input.type = 'password';
+      btn.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> `;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const errorBlock = document.getElementById('js-error-block');
+    if (errorBlock && errorBlock.style.display === 'block') {
+      setTimeout(() => {
+        errorBlock.classList.add('fade-out');
+        setTimeout(() => {
+          errorBlock.style.display = 'none';
+          errorBlock.classList.remove('fade-out');
+        }, 500);
+      }, 5000);
+    }
+  });
+</script>

@@ -42,7 +42,7 @@ if ($password !== $password_confirm) {
     exit;
 }
 
-if (!preg_match('/^[a-zA-Z0-9_]+$/', $username)) {
+if (!preg_match('/^[a-zA-Z0-9_а-яА-ЯёЁ]+$/u', $username)) {
     header('Location: ../register.php?error=username_chars');
     exit;
 }

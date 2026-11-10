@@ -1,29 +1,55 @@
 .auth-page {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 140px);
-    padding: var(--space-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 140px);
+  padding: var(--space-md);
 }
 
 .auth-page__card {
-    width: 100%;
-    max-width: 400px;
+  width: 100%;
+  max-width: 400px;
 }
 
 .auth-page__title {
-    margin-top: 0;
-    margin-bottom: var(--space-md);
-    text-align: center;
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+  text-align: center;
 }
 
 .auth-page__form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 .auth-page__submit {
-    margin-top: var(--space-xs);
-    width: 100%;
+  margin-top: var(--space-xs);
+  width: 100%;
+}
+
+.card--danger {
+  transition:
+    opacity 0.5s ease-in-out,
+    visibility 0.5s ease-in-out;
+  opacity: 1;
+  visibility: visible;
+}
+
+.fade-out {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.password-toggle {
+  transition: color 0.2s ease-in-out;
+}
+
+.password-toggle:hover {
+  color: var(--text-title) !important;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  border-radius: var(--radius-sm);
 }

@@ -12,6 +12,7 @@ if (!empty($_SESSION['user_id'])) {
 }
 
 $error_type = $_GET['error'] ?? null;
+$old_username = $_GET['username'] ?? '';
 $error_message = null;
 
 if ($error_type === 'empty') {
@@ -29,16 +30,5 @@ if ($error_type === 'empty') {
 }
 
 require_once __DIR__ . '/templates/header.php';
-?>
-
-<?php if ($error_message): ?>
-  <div class="container">
-    <div class="card card--danger" role="alert" style="border-left: 4px solid var(--color-danger); margin-top: var(--space-md);">
-      <p class="card__message" style="color: var(--text-title); margin: 0; font-weight: 600;"><?= e($error_message) ?></p>
-    </div>
-  </div>
-<?php endif; ?>
-
-<?php
 require_once __DIR__ . '/templates/register_tpl.php';
 require_once __DIR__ . '/templates/footer.php';

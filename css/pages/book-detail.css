@@ -1,0 +1,69 @@
+.book-detail-page {
+  padding-top: var(--space-md);
+}
+
+.book-detail-page__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.book-detail-page__cover-col {
+  flex: 1;
+  min-width: 280px;
+  max-width: 350px;
+}
+
+.book-detail-page__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.book-detail-page__info-col {
+  flex: 2;
+  min-width: 300px;
+}
+
+.book-detail-page__title {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+  color: var(--text-title);
+}
+
+.book-detail-page__author,
+.book-detail-page__meta {
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+  font-size: 1.1rem;
+}
+
+.book-detail-page__section-title {
+  color: var(--text-title);
+  font-size: 1.3rem;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.book-detail-page__text {
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.book-detail-page__instances,
+.book-detail-page__admin-panel {
+  margin-bottom: var(--space-lg);
+}
+
+.book-detail-page__form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-md);
+  max-width: 600px;
+}
+
+.book-detail-page__form .form-group {
+  flex: 1;
+}

@@ -15,9 +15,9 @@ declare(strict_types=1); ?>
             <input type="text" id="search" name="search" class="catalog-search-bar__input" value="<?= e($search) ?>" placeholder="Найти произведение или автора..." autocomplete="off" aria-label="Поиск">
             <button type="submit" class="catalog-search-bar__btn" aria-label="Запустить поиск">
                 <!-- Минималистичная SVG-иконка лупы -->
-                <svg 
-                aria-hidden="true"
-                class="catalog-search-bar__icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <svg
+                    aria-hidden="true"
+                    class="catalog-search-bar__icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="24" x2="16.65" y2="19.35"></line>
                 </svg>

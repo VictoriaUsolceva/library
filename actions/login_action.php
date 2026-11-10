@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/LibraryRepository.php';
 
 init_session();
 
@@ -12,8 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   exit;
 }
 
-$token = $_POST['csrf_token'] ?? null;
-if (!verify_csrf_token($token)) {
+if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
   header('HTTP/1.1 403 Forbidden');
   exit;
 }
@@ -26,9 +26,8 @@ if ($username === '' || $password === '') {
   exit;
 }
 
-$stmt = $pdo->prepare('SELECT id, username, password_hash, role FROM users WHERE username = :username');
-$stmt->execute(['username' => $username]);
-$user = $stmt->fetch();
+$repo = new LibraryRepository($pdo);
+$user = $repo->findUserByUsername($username);
 
 if (!$user || !password_verify($password, $user['password_hash'])) {
   header('Location: ../login.php?error=invalid');
@@ -37,9 +36,9 @@ if (!$user || !password_verify($password, $user['password_hash'])) {
 
 session_regenerate_id(true);
 
-$_SESSION['user_id']  = $user['id'];
+$_SESSION['user_id'] = $user['id'];
 $_SESSION['username'] = $user['username'];
-$_SESSION['role']     = $user['role'];
+$_SESSION['role'] = $user['role'];
 
 header('Location: ../index.php');
 exit;

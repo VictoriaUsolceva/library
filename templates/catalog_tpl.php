@@ -7,25 +7,27 @@ declare(strict_types=1); ?>
 <link rel="stylesheet" href="css/pages/catalog.css">
 
 <div class="container catalog-page">
-    <h1 class="catalog-page__title">Каталог книг</h1>
+    <!-- <h1 class="catalog-page__title">Каталог книг</h1> -->
+    <form method="GET" action="index.php" id="search-hub-form" class="catalog-search-hub">
+        <input type="hidden" id="hidden-genre" name="genre" value="<?= e($genre) ?>">
 
-    <form method="GET" action="index.php" class="catalog-page__filters">
-        <div class="form-group catalog-page__search-group">
-            <label for="search" class="form-label">Поиск книги</label>
-            <input type="text" id="search" name="search" class="form-input" value="<?= e($search) ?>" placeholder="Название или автор...">
+        <div id="search-bar-container" class="catalog-search-bar <?= $search !== '' || $genre !== '' ? 'catalog-search-bar_active' : '' ?>">
+            <input type="text" id="search" name="search" class="catalog-search-bar__input" value="<?= e($search) ?>" placeholder="Найти произведение или автора..." autocomplete="off" aria-label="Поиск">
+            <button type="submit" class="catalog-search-bar__btn" aria-label="Запустить поиск">
+                <!-- Минималистичная SVG-иконка лупы -->
+                <svg class="catalog-search-bar__icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="24" x2="16.65" y2="19.35"></line>
+                </svg>
+            </button>
         </div>
 
-        <div class="form-group">
-            <label for="genre" class="form-label">Жанр</label>
-            <select id="genre" name="genre" class="form-select">
-                <option value="">Все жанры</option>
-                <?php foreach ($genres as $g): ?>
-                    <option value="<?= e($g) ?>" <?= $genre === $g ? 'selected' : '' ?>><?= e($g) ?></option>
-                <?php endforeach; ?>
-            </select>
+        <div id="tags-container" class="catalog-tags <?= $search !== '' || $genre !== '' ? 'catalog-tags_visible' : '' ?>">
+            <div class="catalog-tag <?= $genre === '' ? 'catalog-tag_active' : '' ?>" data-genre="">Все направления</div>
+            <?php foreach ($genres as $g): ?>
+                <div class="catalog-tag <?= $genre === $g ? 'catalog-tag_active' : '' ?>" data-genre="<?= e($g) ?>"><?= e($g) ?></div>
+            <?php endforeach; ?>
         </div>
-
-        <button type="submit" class="btn btn--primary catalog-page__filter-btn">Применить</button>
     </form>
 
     <?php if (empty($books)): ?>
@@ -63,3 +65,28 @@ declare(strict_types=1); ?>
         <?php endif; ?>
     <?php endif; ?>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('search');
+        const barContainer = document.getElementById('search-bar-container');
+        const tagsContainer = document.getElementById('tags-container');
+        const hiddenGenre = document.getElementById('hidden-genre');
+        const form = document.getElementById('search-hub-form');
+
+        searchInput.addEventListener('focus', () => {
+            barContainer.classList.add('catalog-search-bar_active');
+            tagsContainer.classList.add('catalog-tags_visible');
+        });
+
+        document.querySelectorAll('.catalog-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelectorAll('.catalog-tag').forEach(t => t.classList.remove('catalog-tag_active'));
+                tag.classList.add('catalog-tag_active');
+
+                hiddenGenre.value = tag.getAttribute('data-genre');
+
+                form.submit();
+            });
+        });
+    });
+</script>

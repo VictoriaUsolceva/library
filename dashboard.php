@@ -15,6 +15,8 @@ $catalog_books = $repo->getAllBooksWithStats();
 $active_borrows = $repo->getActiveBorrows();
 $archive_borrows = $repo->getArchiveBorrows(50);
 $copies_by_book = $repo->getAllCopiesGroupedByBook();
+$available_inventories = $repo->getAvailableInventoryNumbers();
+$readers_list = $repo->getReaderUsernames();
 
 $error_type = $_GET['error'] ?? null;
 $success_type = $_GET['success'] ?? null;

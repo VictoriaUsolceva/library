@@ -295,4 +295,16 @@ class LibraryRepository
     }
     return $copies_by_book;
   }
+
+  public function getAvailableInventoryNumbers(): array
+  {
+    $stmt = $this->pdo->query('SELECT inventory_number FROM book_copies WHERE status = \'available\' ORDER BY inventory_number ASC');
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
+  }
+
+  public function getReaderUsernames(): array
+  {
+    $stmt = $this->pdo->query('SELECT username FROM users WHERE role = \'reader\' ORDER BY username ASC');
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
+  }
 }

@@ -18,12 +18,22 @@ declare(strict_types=1); ?>
 
       <div class="form-group">
         <label for="inventory_number" class="form-label">Инвентарный номер экземпляра</label>
-        <input type="text" id="inventory_number" name="inventory_number" class="form-input" required>
+        <input type="text" id="inventory_number" name="inventory_number" class="form-input" list="inventory-list" autocomplete="off" required>
+        <datalist id="inventory-list">
+          <?php foreach ($available_inventories as $inv): ?>
+            <option value="<?= e($inv) ?>">
+            <?php endforeach; ?>
+        </datalist>
       </div>
 
       <div class="form-group">
         <label for="username" class="form-label">Логин студента (читателя)</label>
-        <input type="text" id="username" name="username" class="form-input" required>
+        <input type="text" id="username" name="username" class="form-input" list="readers-list" autocomplete="new-password" required>
+        <datalist id="readers-list">
+          <?php foreach ($readers_list as $user): ?>
+            <option value="<?= e($user) ?>">
+            <?php endforeach; ?>
+        </datalist>
       </div>
 
       <div class="form-group">

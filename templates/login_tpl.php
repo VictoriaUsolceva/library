@@ -1,15 +1,15 @@
 <?php
 
 declare(strict_types=1); ?>
-<link rel="stylesheet" href="../css/components/buttons.css">
-<link rel="stylesheet" href="../css/components/forms.css">
-<link rel="stylesheet" href="../css/components/cards.css">
-<link rel="stylesheet" href="../css/pages/auth.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/forms.css">
+<link rel="stylesheet" href="css/components/cards.css">
+<link rel="stylesheet" href="css/pages/auth.css">
 
 <div class="auth-page">
   <div class="card auth-page__card">
     <h1 class="card__title auth-page__title">Авторизация</h1>
-    <form action="../actions/login_action.php" method="POST" class="auth-page__form">
+    <form action="actions/login_action.php" method="POST" class="auth-page__form">
       <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
 
       <div class="form-group">

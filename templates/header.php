@@ -22,18 +22,19 @@ $role = $_SESSION['role'] ?? '';
 <body>
   <header class="header">
     <div class="container header__container">
-      <a href="../index.php" class="header__logo">Library</a>
+      <a href="index.php" class="header__logo">Library</a>
       <nav class="header__nav">
         <?php if ($is_logged_in): ?>
           <?php if ($role === 'librarian'): ?>
-            <a href="../dashboard.php" class="header__link">Панель библиотекаря</a>
+            <a href="dashboard.php" class="header__link">Панель библиотекаря</a>
           <?php else: ?>
-            <a href="../profile.php" class="header__link">Личный кабинет</a>
+            <a href="profile.php" class="header__link">Личный кабинет</a>
           <?php endif; ?>
           <span class="header__user"><?= e($username) ?></span>
+          <!-- TODO: сделать logout actions -->
           <a href="../actions/logout_action.php" class="btn btn--danger">Выйти</a>
         <?php else: ?>
-          <a href="../login.php" class="btn btn--primary">Log in</a>
+          <a href="login.php" class="btn btn--primary">Log in</a>
         <?php endif; ?>
       </nav>
     </div>

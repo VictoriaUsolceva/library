@@ -31,8 +31,7 @@ $role = $_SESSION['role'] ?? '';
             <a href="profile.php" class="header__link">Личный кабинет</a>
           <?php endif; ?>
           <span class="header__user"><?= e($username) ?></span>
-          <!-- TODO: сделать logout actions -->
-          <a href="../actions/logout_action.php" class="btn btn--danger">Выйти</a>
+          <a href="actions/logout_action.php" class="btn btn--danger">Выйти</a>
         <?php else: ?>
           <a href="login.php" class="btn btn--primary">Log in</a>
         <?php endif; ?>

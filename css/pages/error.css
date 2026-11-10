@@ -1,0 +1,38 @@
+.page-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-md);
+}
+
+.page-error__container {
+  max-width: 500px;
+  width: 100%;
+}
+
+.page-error__card {
+  text-align: center;
+}
+
+.page-error__icon {
+  margin-bottom: var(--space-sm);
+}
+
+.page-error__title {
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+}
+
+.page-error__message {
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+}
+
+.page-error__debug {
+  margin-bottom: var(--space-lg);
+}
+
+.page-error__debug-text {
+  margin: 0;
+}

@@ -48,6 +48,12 @@ if ($stmt->fetch()) {
   exit;
 }
 
+$password_confirm = (string)($_POST['password_confirm'] ?? '');
+if ($password !== $password_confirm) {
+  header('Location: ../register.php?error=password_mismatch');
+  exit;
+}
+
 $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
 $stmt = $pdo->prepare('INSERT INTO users (username, password_hash, role) VALUES (:username, :password_hash, \'reader\')');

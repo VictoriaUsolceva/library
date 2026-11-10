@@ -1,0 +1,18 @@
+.profile-page {
+    padding-top: var(--space-md);
+}
+
+.profile-page__title {
+    margin-top: 0;
+    margin-bottom: var(--space-xl);
+}
+
+.profile-page__section {
+    padding: var(--space-md);
+}
+
+.profile-page__subtitle {
+    color: var(--text-title);
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+}

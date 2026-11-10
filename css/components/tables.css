@@ -1,0 +1,46 @@
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    background-color: var(--color-nav);
+    color: var(--text-title);
+    padding: var(--space-sm);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table td {
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(240, 230, 223, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+
+.badge--success {
+    background-color: var(--color-success);
+    color: var(--text-title);
+}
+
+.badge--danger {
+    background-color: var(--color-primary);
+    color: var(--text-title);
+}

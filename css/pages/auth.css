@@ -1,0 +1,29 @@
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 140px);
+    padding: var(--space-md);
+}
+
+.auth-page__card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-page__title {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    text-align: center;
+}
+
+.auth-page__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.auth-page__submit {
+    margin-top: var(--space-xs);
+    width: 100%;
+}

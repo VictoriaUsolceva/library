@@ -1,0 +1,43 @@
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.form-label {
+    color: var(--text-title);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.form-input {
+    font-family: var(--font-main);
+    background-color: var(--bg-secondary);
+    color: var(--text-title);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.9rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.form-input:focus {
+    border-color: var(--color-decor);
+    outline: none;
+}
+
+.form-select {
+    font-family: var(--font-main);
+    background-color: var(--bg-secondary);
+    color: var(--text-title);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.9rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.form-select:focus {
+    border-color: var(--color-decor);
+    outline: none;
+}

@@ -80,3 +80,12 @@ img {
   height: auto;
   vertical-align: middle;
 }
+
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}

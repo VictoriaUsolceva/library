@@ -1,0 +1,41 @@
+.dashboard-page {
+    padding-top: var(--space-md);
+}
+
+.dashboard-page__title {
+    margin-top: 0;
+    margin-bottom: var(--space-lg);
+}
+
+.dashboard-page__issue-box {
+    margin-bottom: var(--space-xl);
+}
+
+.dashboard-page__subtitle {
+    color: var(--text-title);
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+}
+
+.dashboard-page__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-md);
+}
+
+.dashboard-page__form .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.dashboard-page__lists {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.dashboard-page__list-section {
+    width: 100%;
+}

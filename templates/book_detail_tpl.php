@@ -46,11 +46,11 @@ declare(strict_types=1); ?>
                 <td><?= e($copy['inventory_number']) ?></td>
                 <td>
                   <?php if ($copy['status'] === 'available'): ?>
-                    <span class="badge badge--success">На полке</span>
+                    <span class="badge badge--success">Свободна</span>
                   <?php elseif ($copy['status'] === 'borrowed'): ?>
                     <span class="badge badge--danger">Выдана</span>
                   <?php else: ?>
-                    <span class="badge badge--danger" style="background-color: var(--color-divider);">Обслуживание</span>
+                    <span class="badge badge--danger" style="background-color: var(--color-divider);">Занята</span>
                   <?php endif; ?>
                 </td>
               </tr>

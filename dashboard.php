@@ -47,7 +47,7 @@ if ($error_type === 'empty') {
 if ($success_type === 'issued') {
   $success_message = 'Книга успешно выдана читателю.';
 } elseif ($success_type === 'returned') {
-  $success_message = 'Возврат успешно зафиксирован. Книга на полке.';
+  $success_message = 'Возврат успешно зафиксирован. Книга свободна.';
 }
 
 require_once __DIR__ . '/templates/header.php';

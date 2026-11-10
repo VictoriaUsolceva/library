@@ -28,9 +28,9 @@ $role = $_SESSION['role'] ?? '';
           <?php if ($role === 'librarian'): ?>
             <a href="dashboard.php" class="header__link">Панель библиотекаря</a>
           <?php else: ?>
-            <a href="profile.php" class="header__link">Личный кабинет</a>
+            <a href="profile.php" class="header__link">
+              <?= e($username) ?></a>
           <?php endif; ?>
-          <span class="header__user"><?= e($username) ?></span>
           <a href="actions/logout_action.php" class="btn btn--danger">Выйти</a>
         <?php else: ?>
           <a href="login.php" class="btn btn--primary">Log in</a>

@@ -28,7 +28,7 @@ declare(strict_types=1); ?>
         </div>
       <?php else: ?>
         <div class="monumental-banner monumental-banner--unavailable">
-          <span class="monumental-banner__status">Нет сободных</span>
+          <span class="monumental-banner__status">Нет свободных</span>
         </div>
       <?php endif; ?>
 

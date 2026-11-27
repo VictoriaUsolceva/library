@@ -41,6 +41,30 @@
   color: var(--text-muted);
 }
 
+@media (width > 1200px) {
+  .header__container {
+    display: grid;
+    padding: 0.5rem 0;
+    height: auto;
+    align-items: normal;
+    justify-content: normal;
+  }
+
+  .header__logo {
+    grid-row: 2;
+    font-size: 5.5rem;
+    inline-size: max-content;
+    color: var(--text-title);
+    transition: color 0.2s ease-in-out;
+  }
+
+  .header__nav {
+    display: flex;
+    justify-content: end;
+    gap: var(--space-md);
+  }
+}
+
 .footer {
   background-color: var(--color-nav);
   border-top: 1px solid var(--border-color);

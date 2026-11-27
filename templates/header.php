@@ -33,7 +33,7 @@ $role = $_SESSION['role'] ?? '';
           <?php endif; ?>
           <a href="actions/logout_action.php" class="btn btn--danger">Выйти</a>
         <?php else: ?>
-          <a href="login.php" class="btn btn--primary">Log in</a>
+          <a href="login.php" class="btn">Log in</a>
         <?php endif; ?>
       </nav>
     </div>

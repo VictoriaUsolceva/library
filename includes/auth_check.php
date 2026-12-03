@@ -9,7 +9,7 @@ init_session();
 function check_auth(): void
 {
   if (empty($_SESSION['user_id'])) {
-    header('Location: /login.php');
+    header('Location: login.php');
     exit;
   }
 }
@@ -24,7 +24,7 @@ function check_librarian_gate(): void
       exit;
     }
 
-    header('Location: /index.php');
+    header('Location: index.php');
     exit;
   }
 }

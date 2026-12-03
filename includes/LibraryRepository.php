@@ -97,31 +97,57 @@ class LibraryRepository
     return $stmt->fetchAll();
   }
 
+  public function isIsbnExists(string $isbn, ?int $excludeBookId = null): bool
+  {
+    if ($excludeBookId !== null) {
+      $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM books WHERE isbn = :isbn AND id != :id');
+      $stmt->execute(['isbn' => trim($isbn), 'id' => $excludeBookId]);
+    } else {
+      $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM books WHERE isbn = :isbn');
+      $stmt->execute(['isbn' => trim($isbn)]);
+    }
+    return (int)$stmt->fetchColumn() > 0;
+  }
+
   public function createBook(string $title, string $author, string $isbn, string $genre, string $description, int $year): bool
   {
-    $stmt = $this->pdo->prepare('INSERT INTO books (title, author, isbn, genre, description, year, image) VALUES (:title, :author, :isbn, :genre, :description, :year, \'assets/images/book-placeholder.png\')');
-    return $stmt->execute([
-      'title' => $title,
-      'author' => $author,
-      'isbn' => $isbn,
-      'genre' => $genre,
-      'description' => $description,
-      'year' => $year
-    ]);
+    try {
+      $stmt = $this->pdo->prepare('INSERT INTO books (title, author, isbn, genre, description, year, image) VALUES (:title, :author, :isbn, :genre, :description, :year, \'assets/images/book-placeholder.png\')');
+      return $stmt->execute([
+        'title' => $title,
+        'author' => $author,
+        'isbn' => $isbn,
+        'genre' => $genre,
+        'description' => $description,
+        'year' => $year
+      ]);
+    } catch (PDOException $e) {
+      if ($e->getCode() === '23000') {
+        return false;
+      }
+      throw $e;
+    }
   }
 
   public function updateBook(int $id, string $title, string $author, string $isbn, string $genre, string $description, int $year): bool
   {
-    $stmt = $this->pdo->prepare('UPDATE books SET title = :title, author = :author, isbn = :isbn, genre = :genre, description = :description, year = :year WHERE id = :id');
-    return $stmt->execute([
-      'title' => $title,
-      'author' => $author,
-      'isbn' => $isbn,
-      'genre' => $genre,
-      'description' => $description,
-      'year' => $year,
-      'id' => $id
-    ]);
+    try {
+      $stmt = $this->pdo->prepare('UPDATE books SET title = :title, author = :author, isbn = :isbn, genre = :genre, description = :description, year = :year WHERE id = :id');
+      return $stmt->execute([
+        'title' => $title,
+        'author' => $author,
+        'isbn' => $isbn,
+        'genre' => $genre,
+        'description' => $description,
+        'year' => $year,
+        'id' => $id
+      ]);
+    } catch (PDOException $e) {
+      if ($e->getCode() === '23000') {
+        return false;
+      }
+      throw $e;
+    }
   }
 
   public function hasActiveLoans(int $book_id): bool

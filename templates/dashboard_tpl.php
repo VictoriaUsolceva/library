@@ -1,6 +1,10 @@
 <?php
 
-declare(strict_types=1); ?>
+declare(strict_types=1);
+$create_old = (is_array($book_form_old ?? null) && ($book_form_old['action'] ?? '') === 'create') ? $book_form_old : [];
+$update_old = (is_array($book_form_old ?? null) && ($book_form_old['action'] ?? '') === 'update') ? $book_form_old : [];
+$reopen_edit_id = isset($update_old['book_id']) ? (int)$update_old['book_id'] : null;
+?>
 <link rel="stylesheet" href="css/components/buttons.css">
 <link rel="stylesheet" href="css/components/forms.css">
 <link rel="stylesheet" href="css/components/tables.css">
@@ -64,7 +68,16 @@ declare(strict_types=1); ?>
         </thead>
         <tbody>
           <?php foreach ($catalog_books as $book): ?>
-            <?php $b_id = (int)$book['id']; ?>
+            <?php
+            $b_id = (int)$book['id'];
+            $is_edit_error = ($reopen_edit_id === $b_id);
+            $edit_title = $is_edit_error ? (string)($update_old['title'] ?? $book['title']) : (string)$book['title'];
+            $edit_author = $is_edit_error ? (string)($update_old['author'] ?? $book['author']) : (string)$book['author'];
+            $edit_isbn = $is_edit_error ? (string)($update_old['isbn'] ?? $book['isbn']) : (string)$book['isbn'];
+            $edit_genre = $is_edit_error ? (string)($update_old['genre'] ?? $book['genre']) : (string)$book['genre'];
+            $edit_description = $is_edit_error ? (string)($update_old['description'] ?? $book['description']) : (string)($book['description'] ?? '');
+            $edit_year = $is_edit_error ? (string)($update_old['year'] ?? $book['year']) : (string)$book['year'];
+            ?>
             <tr>
               <td>
                 <strong><?= e($book['title']) ?></strong><br>
@@ -82,33 +95,38 @@ declare(strict_types=1); ?>
 
                 <dialog id="edit-book-modal-<?= $b_id ?>" class="card" style="max-width: 500px; width: 100%; border: 1px solid var(--border-color); background-color: var(--bg-primary); padding: var(--space-lg); border-radius: var(--radius-lg); color: var(--text-main);">
                   <h3 style="color: var(--text-title); margin-top:0;">Редактировать книгу</h3>
+                  <?php if ($is_edit_error && !empty($error_message)): ?>
+                    <div class="card card--danger" role="alert" style="border-left: 4px solid var(--color-danger); margin-bottom: var(--space-sm); padding: var(--space-xs) var(--space-sm);">
+                      <p class="card__message" style="color: var(--text-title); margin: 0; font-size: 0.9rem; font-weight: 600;"><?= e($error_message) ?></p>
+                    </div>
+                  <?php endif; ?>
                   <form action="actions/crud_book.php" method="POST" style="display:flex; flex-direction:column; gap: var(--space-sm);">
                     <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
                     <input type="hidden" name="book_id" value="<?= $b_id ?>">
                     <input type="hidden" name="action" value="update">
                     <div class="form-group">
                       <label class="form-label">Название</label>
-                      <input type="text" name="title" class="form-input" value="<?= e($book['title']) ?>" required>
+                      <input type="text" name="title" class="form-input" value="<?= e($edit_title) ?>" required>
                     </div>
                     <div class="form-group">
                       <label class="form-label">Автор</label>
-                      <input type="text" name="author" class="form-input" value="<?= e($book['author']) ?>" required>
+                      <input type="text" name="author" class="form-input" value="<?= e($edit_author) ?>" required>
                     </div>
                     <div class="form-group">
                       <label class="form-label">ISBN</label>
-                      <input type="text" name="isbn" class="form-input" value="<?= e($book['isbn']) ?>" required>
+                      <input type="text" name="isbn" class="form-input" value="<?= e($edit_isbn) ?>" required>
                     </div>
                     <div class="form-group">
                       <label class="form-label">Жанр</label>
-                      <input type="text" name="genre" class="form-input" value="<?= e($book['genre']) ?>" required>
+                      <input type="text" name="genre" class="form-input" value="<?= e($edit_genre) ?>" required>
                     </div>
                     <div class="form-group">
                       <label class="form-label">Описание</label>
-                      <textarea name="description" class="form-input" rows="3" style="resize:vertical;"><?= e($book['description']) ?></textarea>
+                      <textarea name="description" class="form-input" rows="3" style="resize:vertical;"><?= e($edit_description) ?></textarea>
                     </div>
                     <div class="form-group">
                       <label class="form-label">Год издания</label>
-                      <input type="number" name="year" class="form-input" min="1" max="2026" value="<?= (int)$book['year'] ?>" required>
+                      <input type="number" name="year" class="form-input" min="1" max="2026" value="<?= e($edit_year) ?>" required>
                     </div>
                     <div style="display:flex; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-sm);">
                       <button type="button" class="btn" style="background-color: var(--color-divider); color: var(--text-title);" onclick="document.getElementById('edit-book-modal-<?= $b_id ?>').close()">Отмена</button>
@@ -175,7 +193,7 @@ declare(strict_types=1); ?>
     </div>
   </div>
 
-  <div class="card dashboard-page__section" style="margin-bottom: var(--space-xl);">
+  <div class="card dashboard-page__section" id="create-book-section" style="margin-bottom: var(--space-xl);">
     <h2 class="dashboard-page__subtitle">Добавить новую книгу в фонд</h2>
     <form action="actions/crud_book.php" method="POST" class="dashboard-page__form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-md); align-items: end;">
       <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
@@ -183,27 +201,27 @@ declare(strict_types=1); ?>
 
       <div class="form-group">
         <label class="form-label">Название книги</label>
-        <input type="text" name="title" class="form-input" required>
+        <input type="text" name="title" class="form-input" value="<?= e((string)($create_old['title'] ?? '')) ?>" required>
       </div>
       <div class="form-group">
         <label class="form-label">Автор</label>
-        <input type="text" name="author" class="form-input" required>
+        <input type="text" name="author" class="form-input" value="<?= e((string)($create_old['author'] ?? '')) ?>" required>
       </div>
       <div class="form-group">
         <label class="form-label">ISBN</label>
-        <input type="text" name="isbn" class="form-input" placeholder="978-X-XXXX-XXXX-X" required>
+        <input type="text" name="isbn" class="form-input" placeholder="978-X-XXXX-XXXX-X" value="<?= e((string)($create_old['isbn'] ?? '')) ?>" required>
       </div>
       <div class="form-group">
         <label class="form-label">Жанр</label>
-        <input type="text" name="genre" class="form-input" required>
+        <input type="text" name="genre" class="form-input" value="<?= e((string)($create_old['genre'] ?? '')) ?>" required>
       </div>
       <div class="form-group" style="grid-column: span 2;">
         <label class="form-label">Аннотация / Описание</label>
-        <input type="text" name="description" class="form-input">
+        <input type="text" name="description" class="form-input" value="<?= e((string)($create_old['description'] ?? '')) ?>">
       </div>
       <div class="form-group">
         <label class="form-label">Год издания</label>
-        <input type="number" name="year" class="form-input" min="1" max="2026" required>
+        <input type="number" name="year" class="form-input" min="1" max="2026" value="<?= e((string)($create_old['year'] ?? '')) ?>" required>
       </div>
       <button type="submit" class="btn btn--primary" style="height: 44px; width: 100%;">Внести в каталог</button>
     </form>
@@ -282,3 +300,14 @@ declare(strict_types=1); ?>
     </div>
   </div>
 </div>
+
+<?php if ($reopen_edit_id !== null): ?>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('edit-book-modal-<?= $reopen_edit_id ?>');
+    if (modal && typeof modal.showModal === 'function') {
+      modal.showModal();
+    }
+  });
+</script>
+<?php endif; ?>

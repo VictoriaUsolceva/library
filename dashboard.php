@@ -18,6 +18,9 @@ $copies_by_book = $repo->getAllCopiesGroupedByBook();
 $available_inventories = $repo->getAvailableInventoryNumbers();
 $readers_list = $repo->getReaderUsernames();
 
+$book_form_old = $_SESSION['book_form_old'] ?? null;
+unset($_SESSION['book_form_old']);
+
 $error_type = $_GET['error'] ?? null;
 $success_type = $_GET['success'] ?? null;
 $error_message = null;
@@ -31,6 +34,8 @@ if ($error_type === 'empty') {
     $error_message = 'Этот экземпляр занят или не существует.';
 } elseif ($error_type === 'duplicate_copy') {
     $error_message = 'Этот инвентарный номер уже зарегистрирован в системе.';
+} elseif ($error_type === 'duplicate_isbn') {
+    $error_message = 'Книга с таким ISBN уже существует в каталоге.';
 } elseif ($error_type === 'active_loans') {
     $error_message = 'Запрещено удалять книгу. Некоторые её экземпляры находятся на руках.';
 } elseif ($error_type === 'copy_borrowed') {

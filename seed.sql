@@ -1,7 +1,7 @@
 
 INSERT INTO users (id, username, password_hash, role) VALUES
-(1, 'librarian_ivan', '$2y$10$wE96mE68rEup9fJbK.78Ue7G3A5bKx.6v.hCg7M/iS2Yg7d7YFqy2', 'librarian'),
-(2, 'student_petr', '$2y$10$wE96mE68rEup9fJbK.78Ue7G3A5bKx.6v.hCg7M/iS2Yg7d7YFqy2', 'reader');
+(1, 'librarian_ivan', '$2y$10$V.ad.ha6qWBknl4N7xUp2ugVypw3oNxHKrbTlxHMdBhacUhRqJkHq', 'librarian'),
+(2, 'student_petr', '$2y$10$V.ad.ha6qWBknl4N7xUp2ugVypw3oNxHKrbTlxHMdBhacUhRqJkHq', 'reader');
 
 INSERT INTO books (id, title, author, isbn, genre, description, year, image) VALUES 
 (1, 'Основы реляционных баз данных', 'И. И. Иванов', '978-5-97060-123-4', 'Научная литература', 'Подробное руководство по проектированию реляционных моделей данных и нормализации.', 2024, 'assets/images/book-placeholder.png'), 
